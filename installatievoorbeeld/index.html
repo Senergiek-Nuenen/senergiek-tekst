@@ -82,6 +82,20 @@
       outline: 3px solid #82bd90;
       outline-offset: 3px;
     }
+    .open-app-button {
+      display: block;
+      width: 100%;
+      min-height: 56px;
+      margin: 14px 0 18px;
+      padding: 13px 18px;
+      border-radius: 12px;
+      background: var(--green);
+      color: #fff;
+      font-weight: 800;
+      text-align: center;
+      text-decoration: none;
+    }
+    .open-app-button:hover { background: var(--green-dark); }
     [hidden] { display: none !important; }
     .instructions {
       margin-top: 20px;
@@ -119,22 +133,24 @@
 
     <section class="instructions" id="androidInstructions" hidden aria-labelledby="androidTitle">
       <h2 id="androidTitle">Installeren op Android</h2>
-      <p>Geen installatieknop zichtbaar? Open het browsermenu en kies <strong>App installeren</strong> of <strong>Toevoegen aan startscherm</strong>.</p>
+      <p>Automatisch installeren is hier niet beschikbaar. Open deze pagina in Chrome en kies in het browsermenu <strong>App installeren</strong> of <strong>Installeren</strong>. Kies <strong>niet</strong> voor alleen <strong>Toevoegen aan startscherm</strong> of <strong>Snelkoppeling maken</strong>; dat kan een gewone snelkoppeling opleveren. Staat <strong>App installeren</strong> er niet bij, probeer het later opnieuw wanneer Chrome de app-installatie aanbiedt.</p>
     </section>
 
     <section class="instructions" id="appleInstructions" hidden aria-labelledby="appleTitle">
       <h2 id="appleTitle">Installeren op iPhone of iPad</h2>
-      <p>Open deze pagina in Safari en volg deze stappen:</p>
+      <p>Open deze pagina in Safari. Tik op de groene knop om de eigenlijke Senergiek-app te openen en volg daar deze stappen:</p>
+      <a class="open-app-button" href="../index.html">Open de Senergiek-app</a>
       <ol>
         <li>Tik op <strong>Deel</strong> (het vierkant met de pijl omhoog).</li>
         <li>Kies <strong>Zet op beginscherm</strong> of <strong>Voeg toe aan beginscherm</strong>.</li>
+        <li>Schakel <strong>Open als webapp</strong> in als deze optie wordt getoond.</li>
         <li>Tik op <strong>Voeg toe</strong>.</li>
       </ol>
     </section>
 
     <section class="instructions" id="otherInstructions" hidden aria-labelledby="otherTitle">
-      <h2 id="otherTitle">Open deze pagina op uw telefoon of tablet</h2>
-      <p>Scan de QR-code met uw apparaat. Op Android gebruikt u het browsermenu en kiest u <strong>App installeren</strong> of <strong>Toevoegen aan startscherm</strong>. Op iPhone of iPad opent u de pagina in Safari en kiest u via <strong>Deel</strong> voor <strong>Zet op beginscherm</strong>.</p>
+      <h2 id="otherTitle">Installeren op een ondersteund apparaat</h2>
+      <p>Open deze pagina op een Android-apparaat in Chrome, of op een iPhone of iPad in Safari. Op een computer kiest u in het browsermenu <strong>App installeren</strong> als die optie beschikbaar is.</p>
     </section>
 
     <p class="status" id="status" role="status" aria-live="polite" hidden></p>
@@ -144,15 +160,20 @@
   <script>
     (() => {
       const ua = navigator.userAgent || '';
-      const isAndroid = /Android/i.test(ua);
+      const platform = navigator.userAgentData?.platform || navigator.platform || '';
+      const isAndroid = /Android/i.test(platform) || /Android/i.test(ua);
       const isAppleMobile = /iPhone|iPad|iPod/i.test(ua)
-        || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        || ((/Mac/i.test(platform) || /Macintosh/i.test(ua)) && navigator.maxTouchPoints > 1);
       const installButton = document.querySelector('#installButton');
       const status = document.querySelector('#status');
       const androidInstructions = document.querySelector('#androidInstructions');
       const appleInstructions = document.querySelector('#appleInstructions');
       const otherInstructions = document.querySelector('#otherInstructions');
+      const cacheName = 'senergiek-activiteiten-v5';
+      const workerUrl = new URL('../sw.js', window.location.href);
+      const manifestUrl = new URL('../manifest.json', window.location.href);
       let installPrompt = null;
+      let offlineReady = false;
 
       const isInstalled = () => navigator.standalone === true
         || window.matchMedia('(display-mode: standalone)').matches
@@ -169,12 +190,66 @@
         else otherInstructions.hidden = false;
       };
 
-      const showInstalled = () => {
-        installPrompt = null;
-        installButton.hidden = true;
+      const hideInstructions = () => {
         androidInstructions.hidden = true;
         appleInstructions.hidden = true;
         otherInstructions.hidden = true;
+      };
+
+      const verifyManifestTargetsApp = async () => {
+        const response = await fetch(manifestUrl, { cache: 'no-store' });
+        if (!response.ok) return false;
+        const manifest = await response.json();
+        const appStart = new URL(manifest.start_url || './', manifestUrl);
+        const appScope = new URL(manifest.scope || './', manifestUrl);
+        return appStart.origin === window.location.origin
+          && appScope.origin === window.location.origin
+          && appStart.pathname.startsWith(appScope.pathname)
+          && appStart.href !== window.location.href;
+      };
+
+      const verifyOfflineCache = async () => {
+        if (!('serviceWorker' in navigator) || !('caches' in window)) return false;
+        try {
+          const workerResponse = await fetch(workerUrl, { cache: 'no-store' });
+          if (!workerResponse.ok) return false;
+          const workerSource = await workerResponse.text();
+          const cacheMatch = workerSource.match(/const\s+CACHE_NAME\s*=\s*['"]([^'"]+)['"]/);
+          const shellMatch = workerSource.match(/const\s+APP_SHELL\s*=\s*\[([\s\S]*?)\];/);
+          if (!cacheMatch || cacheMatch[1] !== cacheName || !shellMatch) return false;
+
+          const shellPaths = [...shellMatch[1].matchAll(/['"]([^'"]+)['"]/g)].map((match) => match[1]);
+          if (!shellPaths.length) return false;
+
+          await navigator.serviceWorker.register(workerUrl.href, { scope: new URL('../', window.location.href).pathname });
+          const registration = await Promise.race([
+            navigator.serviceWorker.ready,
+            new Promise((resolve) => window.setTimeout(() => resolve(null), 15000))
+          ]);
+          if (!registration?.active || !await verifyManifestTargetsApp()) return false;
+
+          const cache = await caches.open(cacheName);
+          const cachedEntries = await Promise.all(shellPaths.map((entry) => (
+            cache.match(new URL(entry, workerUrl).href)
+          )));
+          return cachedEntries.every(Boolean);
+        } catch (error) {
+          console.info('Installatie wacht op een actieve serviceworker en complete offline cache.', error);
+          return false;
+        }
+      };
+
+      const revealInstallButtonIfReady = () => {
+        if (!isAndroid || isInstalled() || !offlineReady || !installPrompt) return;
+        installButton.hidden = false;
+        hideInstructions();
+        showStatus('De Senergiek-app en de offline cache zijn klaar voor installatie.');
+      };
+
+      const showInstalled = () => {
+        installPrompt = null;
+        installButton.hidden = true;
+        hideInstructions();
         showStatus('De Senergiek-app is al geïnstalleerd op dit apparaat.');
       };
 
@@ -182,13 +257,29 @@
         showInstalled();
       } else {
         showManualInstructions();
+        if (isAndroid) showStatus('Controleren of de app en offline ondersteuning gereed zijn…');
       }
+
+      verifyOfflineCache().then((ready) => {
+        offlineReady = ready;
+        if (isInstalled()) return;
+        if (ready) {
+          if (isAndroid && !installPrompt) {
+            showStatus('Automatische installatie is niet beschikbaar in deze browser. Volg de installatie-instructies hierboven.');
+          }
+          revealInstallButtonIfReady();
+        } else if (isAndroid) {
+          installButton.hidden = true;
+          androidInstructions.hidden = false;
+          showStatus('De installatie wordt nog niet aangeboden omdat de actieve serviceworker of de offline cache niet compleet is. Probeer het later opnieuw of open de app in Chrome.');
+        }
+      });
 
       window.addEventListener('beforeinstallprompt', (event) => {
         if (!isAndroid || isInstalled()) return;
         event.preventDefault();
         installPrompt = event;
-        installButton.hidden = false;
+        revealInstallButtonIfReady();
       });
 
       installButton.addEventListener('click', async () => {
@@ -201,22 +292,16 @@
           if (result && result.outcome === 'accepted') {
             showStatus('De installatie is gestart. Volg de aanwijzingen van uw browser.');
           } else {
-            showStatus('Installatie is niet gestart. U kunt de app via het browsermenu toevoegen.');
+            showStatus('Installatie is niet gestart. U kunt het opnieuw proberen of de instructies hieronder volgen.');
             androidInstructions.hidden = false;
           }
         } catch {
-          showStatus('Automatisch installeren lukt niet. Gebruik het browsermenu om de app toe te voegen.');
+          showStatus('Automatisch installeren lukt niet. Gebruik de installatie-instructies hieronder.');
           androidInstructions.hidden = false;
         }
       });
 
       window.addEventListener('appinstalled', showInstalled);
-
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('../sw.js').catch((error) => {
-          console.info('De bestaande Senergiek-serviceworker kon vanaf deze pagina niet worden geregistreerd.', error);
-        });
-      }
     })();
   </script>
 </body>
