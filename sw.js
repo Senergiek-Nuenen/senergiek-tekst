@@ -100,6 +100,12 @@ self.addEventListener('activate', (event) => {
       .filter((name) => name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME)
       .map((name) => caches.delete(name)));
     await self.clients.claim();
+
+    const installationPages = (await self.clients.matchAll({ type: 'window', includeUncontrolled: true }))
+      .filter((client) => /\/installatievoorbeeld(?:\/|\/index\.html)?$/.test(new URL(client.url).pathname));
+    await Promise.all(installationPages.map((client) => (
+      client.navigate(client.url).catch(() => null)
+    )));
   })());
 });
 
@@ -111,6 +117,39 @@ self.addEventListener('fetch', (event) => {
   if (requestUrl.origin !== self.location.origin) return;
 
   const isNavigation = request.mode === 'navigate';
+  const isInstallationPage = /\/installatievoorbeeld(?:\/|\/index\.html)?$/.test(requestUrl.pathname);
+
+  if (isNavigation && isInstallationPage) {
+    event.respondWith((async () => {
+      let response;
+      try {
+        response = await fetch(request, { cache: 'no-store' });
+      } catch {
+        const cache = await caches.open(CACHE_NAME).catch(() => null);
+        const cached = cache
+          ? await cache.match(request, { ignoreSearch: true })
+          : null;
+        if (cached) return cached;
+
+        const offlinePage = cache
+          ? await cache.match(new URL('./offline.html', self.registration.scope).href)
+          : null;
+        return offlinePage || Response.error();
+      }
+
+      if (response.ok && response.type !== 'opaque') {
+        try {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(request, response.clone());
+        } catch {
+          // A cache write failure must not replace the fresh online page with stale content.
+        }
+      }
+      return response;
+    })());
+    return;
+  }
+
   const cachePromise = caches.open(CACHE_NAME).catch(() => null);
   const cachedPromise = cachePromise.then((cache) => (
     cache ? cache.match(request, { ignoreSearch: isNavigation }) : null
