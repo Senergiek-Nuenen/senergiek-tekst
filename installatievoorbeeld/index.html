@@ -121,6 +121,17 @@
       .install-button { transition: background-color .15s ease; }
     }
   </style>
+  <script>
+    (() => {
+      const standalone = navigator.standalone === true
+        || window.matchMedia('(display-mode: standalone)').matches
+        || window.matchMedia('(display-mode: fullscreen)').matches;
+      const appStart = new URL('../index.html', window.location.href);
+      if (standalone && window.location.pathname !== appStart.pathname) {
+        window.location.replace(appStart.href);
+      }
+    })();
+  </script>
 </head>
 <body>
   <main>
