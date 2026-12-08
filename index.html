@@ -1,308 +1,34 @@
 <!doctype html>
 <html lang="nl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#237a43">
-  <meta name="apple-mobile-web-app-title" content="Senergiek">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <link rel="manifest" href="../manifest.json">
-  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
-  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
-  <title>Senergiek installeren</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --green: #237a43;
-      --green-dark: #185b31;
-      --ink: #20372a;
-      --muted: #53665a;
-      --paper: #f3f8f2;
-      --line: #d7e5d7;
-      font-family: "Segoe UI", Arial, sans-serif;
-      font-size: 18px;
-      line-height: 1.55;
-    }
-    * { box-sizing: border-box; }
-    body {
-      min-height: 100vh;
-      margin: 0;
-      padding: 28px 16px;
-      display: grid;
-      place-items: center;
-      background: var(--paper);
-      color: var(--ink);
-    }
-    main {
-      width: min(100%, 520px);
-      padding: clamp(24px, 7vw, 42px);
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      background: #fff;
-      box-shadow: 0 12px 36px #19391f12;
-      text-align: center;
-    }
-    .icon {
-      display: block;
-      width: 112px;
-      height: 112px;
-      margin: 0 auto 18px;
-      border-radius: 24px;
-    }
-    .eyebrow {
-      margin: 0;
-      color: var(--green);
-      font-size: .82rem;
-      font-weight: 800;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-    h1 {
-      margin: 6px 0 10px;
-      font: 700 clamp(2rem, 8vw, 2.6rem)/1.12 Georgia, serif;
-      color: var(--green-dark);
-    }
-    .intro { margin: 0 auto 22px; max-width: 38ch; color: var(--muted); }
-    .install-button {
-      display: block;
-      width: 100%;
-      min-height: 62px;
-      padding: 14px 20px;
-      border: 0;
-      border-radius: 14px;
-      background: var(--green);
-      color: #fff;
-      font: inherit;
-      font-size: 1.18rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .install-button:hover { background: var(--green-dark); }
-    .install-button:focus-visible, a:focus-visible {
-      outline: 3px solid #82bd90;
-      outline-offset: 3px;
-    }
-    .open-app-button {
-      display: block;
-      width: 100%;
-      min-height: 56px;
-      margin: 14px 0 18px;
-      padding: 13px 18px;
-      border-radius: 12px;
-      background: var(--green);
-      color: #fff;
-      font-weight: 800;
-      text-align: center;
-      text-decoration: none;
-    }
-    .open-app-button:hover { background: var(--green-dark); }
-    [hidden] { display: none !important; }
-    .instructions {
-      margin-top: 20px;
-      padding: 18px 18px 14px;
-      border-radius: 16px;
-      background: #f4f8f3;
-      text-align: left;
-    }
-    .instructions h2 { margin: 0 0 8px; color: var(--green-dark); font-size: 1.15rem; }
-    .instructions p { margin: 0 0 8px; }
-    .instructions ol { margin: 8px 0 0; padding-left: 1.35em; }
-    .instructions li { padding-left: 3px; margin: 0 0 5px; }
-    .status {
-      margin: 16px 0 0;
-      padding: 12px 14px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      color: var(--green-dark);
-      font-weight: 650;
-    }
-    footer { margin-top: 20px; color: var(--muted); font-size: .9rem; }
-    @media (prefers-reduced-motion: no-preference) {
-      .install-button { transition: background-color .15s ease; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/icons/icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+<meta name="theme-color" content="#eaf6fc">
+<title>Senergiek Nuenen | Samen actief en betrokken</title>
+<style>
+:root{--ink:#19384f;--muted:#587184;--blue:#348fbe;--blue-dark:#216f9b;--pale:#eaf6fc;--paper:#f6fbfe;--line:#dcebf3;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.55 "Segoe UI",Arial,sans-serif}a{color:inherit}.wrap{width:min(1100px,100% - 40px);margin:auto}header{background:#fff;border-bottom:1px solid var(--line)}.brand{padding:24px 0;letter-spacing:.01em;text-align:center}.brand-logo{display:block;width:min(320px,80vw);height:auto;margin:0 auto 14px}.brand-title,.brand-subtitle{display:block;color:#237A43;font-weight:750;line-height:1.2}.brand-title{font-size:40px}.brand-subtitle{font-size:28px;margin-top:3px}.brand-tagline{display:block;margin-top:5px;color:var(--muted);font-size:.92rem;font-weight:500}.hero{padding:52px 0 26px;text-align:center}.eyebrow{color:var(--blue-dark);font-size:.82rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase}h1{font:500 clamp(2.1rem,5vw,3.3rem)/1.15 Georgia,serif;margin:10px 0 12px}.intro{max-width:650px;margin:0 auto;color:var(--muted);font-size:1.12rem}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:24px;padding:12px 0 56px}.choice{display:flex;height:100%;flex-direction:column;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 25px #1743630d}.choice img{display:block;width:100%;height:250px;object-fit:cover;background:var(--pale)}.choice-body{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:24px 26px 26px}.choice h2{margin:0 0 8px;font:600 1.7rem/1.25 Georgia,serif}.choice p{margin:0 0 22px;color:var(--muted);font-size:1.05rem}.button{display:inline-flex;align-items:center;justify-content:center;min-height:54px;margin-top:auto;padding:12px 22px;border-radius:10px;background:var(--blue-dark);color:white;text-decoration:none;font-weight:700;font-size:1.05rem}.button:hover,.button:focus-visible{background:#185879;outline:3px solid #a9ddf4;outline-offset:2px}.contact{padding:24px 0 32px;border-top:1px solid var(--line);text-align:center;color:var(--muted)}.contact a{color:var(--blue-dark);font-weight:700}.contact strong{display:block;color:var(--ink);margin-bottom:4px}
+@media(max-width:680px){body{font-size:17px}.wrap{width:min(100% - 32px,540px)}.brand{padding:18px 0}.brand-title{font-size:38px}.brand-subtitle{font-size:28px}.hero{padding:36px 0 20px}.choices{grid-template-columns:1fr;gap:17px;padding-bottom:36px}.choice img{height:205px}.choice-body{padding:20px}.choice h2{font-size:1.5rem}}
+</style>
+<style>.choice img.card-image{height:auto;aspect-ratio:3/2;object-fit:contain;background:#fff}.choices{padding-bottom:0}.website-link{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-items:center;align-items:center;width:min(1100px,100%);margin-left:auto;margin-right:auto;column-gap:24px;row-gap:12px;margin-top:38px;padding-bottom:56px}.website-link .button{width:min(266px,100%);min-height:54px;height:54px;margin-top:0;padding:12px 22px;text-align:center;white-space:nowrap}@media(max-width:680px){.choices{padding-bottom:0}.website-link{grid-template-columns:minmax(0,1fr);padding-bottom:36px}}</style>
+<style>.choice .choice-body > .button{align-self:center}</style>
 </head>
 <body>
-  <main>
-    <img class="icon" src="../assets/icons/icon-192.png" width="112" height="112" alt="S-N-app-pictogram">
-    <p class="eyebrow">Senergiek Nuenen</p>
-    <h1>Installeer de app</h1>
-    <p class="intro">Zet Senergiek op uw startscherm. Dan opent u activiteiten en informatie voortaan eenvoudig vanuit uw eigen app.</p>
+<header><div class="wrap brand"><img class="brand-logo" src="assets/nieuw logo-opn-opgl.png" alt="Logo Senergiek"><span class="brand-title">Senergiek Nuenen</span><span class="brand-subtitle">Seniorenvereniging</span><span class="brand-tagline">Samen actief en betrokken</span></div></header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="welcome"><div class="eyebrow">Welkom</div><h1 id="welcome">Waar bent u naar op zoek?</h1><p class="intro">Ontdek activiteiten en informatie over ondersteuning en belangenbehartiging in Nuenen.</p></section>
+  <section class="choices" aria-label="Hoofdonderdelen">
+    <article class="choice"><img class="card-image" src="assets/activiteiten-hoofdknop.png" alt="Illustratie voor de activiteiten van Senergiek"><div class="choice-body"><h2>Activiteiten</h2><p>Bekijk de 39 activiteiten in vijf categorieën en vind iets dat bij u past.</p><a class="button" href="activiteiten.html">Bekijk activiteiten</a></div></article>
+    <article class="choice"><img class="card-image" src="assets/belangenbehartiging.png" alt="Mensen komen samen"><div class="choice-body"><h2>Belangenbehartiging</h2><p>Bekijk informatie over advies, ondersteuning, praktische hulp en wegwijzers.</p><a class="button" href="belangenbehartiging.html">Bekijk ondersteuning</a></div></article>
 
-    <button class="install-button" id="installButton" type="button" hidden>App installeren</button>
-
-    <section class="instructions" id="androidInstructions" hidden aria-labelledby="androidTitle">
-      <h2 id="androidTitle">Installeren op Android</h2>
-      <p>Automatisch installeren is hier niet beschikbaar. Open deze pagina in Chrome en kies in het browsermenu <strong>App installeren</strong> of <strong>Installeren</strong>. Kies <strong>niet</strong> voor alleen <strong>Toevoegen aan startscherm</strong> of <strong>Snelkoppeling maken</strong>; dat kan een gewone snelkoppeling opleveren. Staat <strong>App installeren</strong> er niet bij, probeer het later opnieuw wanneer Chrome de app-installatie aanbiedt.</p>
-    </section>
-
-    <section class="instructions" id="appleInstructions" hidden aria-labelledby="appleTitle">
-      <h2 id="appleTitle">Installeren op iPhone of iPad</h2>
-      <p>Open deze pagina in Safari. Tik op de groene knop om de eigenlijke Senergiek-app te openen en volg daar deze stappen:</p>
-      <a class="open-app-button" href="../index.html">Open de Senergiek-app</a>
-      <ol>
-        <li>Tik op <strong>Deel</strong> (het vierkant met de pijl omhoog).</li>
-        <li>Kies <strong>Zet op beginscherm</strong> of <strong>Voeg toe aan beginscherm</strong>.</li>
-        <li>Schakel <strong>Open als webapp</strong> in als deze optie wordt getoond.</li>
-        <li>Tik op <strong>Voeg toe</strong>.</li>
-      </ol>
-    </section>
-
-    <section class="instructions" id="otherInstructions" hidden aria-labelledby="otherTitle">
-      <h2 id="otherTitle">Installeren op een ondersteund apparaat</h2>
-      <p>Open deze pagina op een Android-apparaat in Chrome, of op een iPhone of iPad in Safari. Op een computer kiest u in het browsermenu <strong>App installeren</strong> als die optie beschikbaar is.</p>
-    </section>
-
-    <p class="status" id="status" role="status" aria-live="polite" hidden></p>
-    <footer>De installatie bewaart de Senergiek-app op uw apparaat.</footer>
-  </main>
-
-  <script>
-    (() => {
-      const ua = navigator.userAgent || '';
-      const platform = navigator.userAgentData?.platform || navigator.platform || '';
-      const isAndroid = /Android/i.test(platform) || /Android/i.test(ua);
-      const isAppleMobile = /iPhone|iPad|iPod/i.test(ua)
-        || ((/Mac/i.test(platform) || /Macintosh/i.test(ua)) && navigator.maxTouchPoints > 1);
-      const installButton = document.querySelector('#installButton');
-      const status = document.querySelector('#status');
-      const androidInstructions = document.querySelector('#androidInstructions');
-      const appleInstructions = document.querySelector('#appleInstructions');
-      const otherInstructions = document.querySelector('#otherInstructions');
-      const cacheName = 'senergiek-activiteiten-v5';
-      const workerUrl = new URL('../sw.js', window.location.href);
-      const manifestUrl = new URL('../manifest.json', window.location.href);
-      let installPrompt = null;
-      let offlineReady = false;
-
-      const isInstalled = () => navigator.standalone === true
-        || window.matchMedia('(display-mode: standalone)').matches
-        || window.matchMedia('(display-mode: fullscreen)').matches;
-
-      const showStatus = (message) => {
-        status.textContent = message;
-        status.hidden = false;
-      };
-
-      const showManualInstructions = () => {
-        if (isAndroid) androidInstructions.hidden = false;
-        else if (isAppleMobile) appleInstructions.hidden = false;
-        else otherInstructions.hidden = false;
-      };
-
-      const hideInstructions = () => {
-        androidInstructions.hidden = true;
-        appleInstructions.hidden = true;
-        otherInstructions.hidden = true;
-      };
-
-      const verifyManifestTargetsApp = async () => {
-        const response = await fetch(manifestUrl, { cache: 'no-store' });
-        if (!response.ok) return false;
-        const manifest = await response.json();
-        const appStart = new URL(manifest.start_url || './', manifestUrl);
-        const appScope = new URL(manifest.scope || './', manifestUrl);
-        return appStart.origin === window.location.origin
-          && appScope.origin === window.location.origin
-          && appStart.pathname.startsWith(appScope.pathname)
-          && appStart.href !== window.location.href;
-      };
-
-      const verifyOfflineCache = async () => {
-        if (!('serviceWorker' in navigator) || !('caches' in window)) return false;
-        try {
-          const workerResponse = await fetch(workerUrl, { cache: 'no-store' });
-          if (!workerResponse.ok) return false;
-          const workerSource = await workerResponse.text();
-          const cacheMatch = workerSource.match(/const\s+CACHE_NAME\s*=\s*['"]([^'"]+)['"]/);
-          const shellMatch = workerSource.match(/const\s+APP_SHELL\s*=\s*\[([\s\S]*?)\];/);
-          if (!cacheMatch || cacheMatch[1] !== cacheName || !shellMatch) return false;
-
-          const shellPaths = [...shellMatch[1].matchAll(/['"]([^'"]+)['"]/g)].map((match) => match[1]);
-          if (!shellPaths.length) return false;
-
-          await navigator.serviceWorker.register(workerUrl.href, { scope: new URL('../', window.location.href).pathname });
-          const registration = await Promise.race([
-            navigator.serviceWorker.ready,
-            new Promise((resolve) => window.setTimeout(() => resolve(null), 15000))
-          ]);
-          if (!registration?.active || !await verifyManifestTargetsApp()) return false;
-
-          const cache = await caches.open(cacheName);
-          const cachedEntries = await Promise.all(shellPaths.map((entry) => (
-            cache.match(new URL(entry, workerUrl).href)
-          )));
-          return cachedEntries.every(Boolean);
-        } catch (error) {
-          console.info('Installatie wacht op een actieve serviceworker en complete offline cache.', error);
-          return false;
-        }
-      };
-
-      const revealInstallButtonIfReady = () => {
-        if (!isAndroid || isInstalled() || !offlineReady || !installPrompt) return;
-        installButton.hidden = false;
-        hideInstructions();
-        showStatus('De Senergiek-app en de offline cache zijn klaar voor installatie.');
-      };
-
-      const showInstalled = () => {
-        installPrompt = null;
-        installButton.hidden = true;
-        hideInstructions();
-        showStatus('De Senergiek-app is al geïnstalleerd op dit apparaat.');
-      };
-
-      if (isInstalled()) {
-        showInstalled();
-      } else {
-        showManualInstructions();
-        if (isAndroid) showStatus('Controleren of de app en offline ondersteuning gereed zijn…');
-      }
-
-      verifyOfflineCache().then((ready) => {
-        offlineReady = ready;
-        if (isInstalled()) return;
-        if (ready) {
-          if (isAndroid && !installPrompt) {
-            showStatus('Automatische installatie is niet beschikbaar in deze browser. Volg de installatie-instructies hierboven.');
-          }
-          revealInstallButtonIfReady();
-        } else if (isAndroid) {
-          installButton.hidden = true;
-          androidInstructions.hidden = false;
-          showStatus('De installatie wordt nog niet aangeboden omdat de actieve serviceworker of de offline cache niet compleet is. Probeer het later opnieuw of open de app in Chrome.');
-        }
-      });
-
-      window.addEventListener('beforeinstallprompt', (event) => {
-        if (!isAndroid || isInstalled()) return;
-        event.preventDefault();
-        installPrompt = event;
-        revealInstallButtonIfReady();
-      });
-
-      installButton.addEventListener('click', async () => {
-        if (!installPrompt) return;
-        const promptEvent = installPrompt;
-        installPrompt = null;
-        installButton.hidden = true;
-        try {
-          const result = await promptEvent.prompt();
-          if (result && result.outcome === 'accepted') {
-            showStatus('De installatie is gestart. Volg de aanwijzingen van uw browser.');
-          } else {
-            showStatus('Installatie is niet gestart. U kunt het opnieuw proberen of de instructies hieronder volgen.');
-            androidInstructions.hidden = false;
-          }
-        } catch {
-          showStatus('Automatisch installeren lukt niet. Gebruik de installatie-instructies hieronder.');
-          androidInstructions.hidden = false;
-        }
-      });
-
-      window.addEventListener('appinstalled', showInstalled);
-    })();
-  </script>
+  </section>
+  <div class="website-link"><a class="button" href="https://www.senergiek-nuenen.nl/knoppen-hoofd-menu/knop-3-agenda" target="_blank" rel="noopener noreferrer" data-internet-required="agenda">Agenda</a><a class="button" href="https://www.senergiek-nuenen.nl/" target="_blank" rel="noopener noreferrer" data-internet-required="website">Naar website Senergiek</a></div>
+</main>
+<footer class="contact"><div class="wrap"><strong>Contact met Senergiek</strong><a href="mailto:info@senergiek-nuenen.nl">info@senergiek-nuenen.nl</a><br>Telefonisch bereikbaar op maandag en donderdag van 9.00 tot 11.00 uur: <a href="tel:+31620651994">06 20 65 19 94</a></div></footer>
 </body>
 </html>
