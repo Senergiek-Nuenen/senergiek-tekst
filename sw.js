@@ -1,4 +1,4 @@
-const CACHE_NAME = 'senergiek-activiteiten-v5';
+const CACHE_NAME = 'senergiek-activiteiten-v6';
 const CACHE_PREFIX = 'senergiek-activiteiten-';
 const NETWORK_TIMEOUT_MS = 4000;
 
@@ -10,7 +10,9 @@ const APP_SHELL = [
   './offline.html',
   './manifest.json',
   './pwa.js',
+  './installatievoorbeeld/index.html',
   './assets/nieuw logo-opn-opgl.png',
+  './assets/foto bestuur in kerstboom.webp',
   './assets/activiteiten-hoofdknop.png',
   './assets/belangenbehartiging.png',
   './assets/icons/icon-192.png',
@@ -84,7 +86,7 @@ self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     try {
       const cache = await caches.open(CACHE_NAME);
-      await cache.addAll(APP_SHELL);
+      await cache.addAll(APP_SHELL.map((path) => new Request(path, { cache: 'reload' })));
       await self.skipWaiting();
     } catch (error) {
       await caches.delete(CACHE_NAME);
