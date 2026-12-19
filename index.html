@@ -17,11 +17,12 @@
 </style>
 <style>.choice img.card-image{height:auto;aspect-ratio:3/2;object-fit:contain;background:#fff}.choices{padding-bottom:0}.website-link{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-items:center;align-items:center;width:min(1100px,100%);margin-left:auto;margin-right:auto;column-gap:24px;row-gap:12px;margin-top:38px;padding-bottom:56px}.website-link .button{width:min(266px,100%);min-height:54px;height:54px;margin-top:0;padding:12px 22px;text-align:center;white-space:nowrap}@media(max-width:680px){.choices{padding-bottom:0}.website-link{grid-template-columns:minmax(0,1fr);padding-bottom:36px}}</style>
 <style>.choice .choice-body > .button{align-self:center}</style>
+<style>.christmas-card{display:block;width:min(100%,300px);height:auto;margin:14px auto;border-radius:12px}.christmas-card[hidden]{display:none}</style>
 </head>
 <body>
 <header><div class="wrap brand"><img class="brand-logo" src="assets/nieuw logo-opn-opgl.png" alt="Logo Senergiek"><span class="brand-title">Senergiek Nuenen</span><span class="brand-subtitle">Seniorenvereniging</span><span class="brand-tagline">Samen actief en betrokken</span></div></header>
 <main class="wrap">
-  <section class="hero" aria-labelledby="welcome"><div class="eyebrow">Welkom</div><h1 id="welcome">Waar bent u naar op zoek?</h1><p class="intro">Ontdek activiteiten en informatie over ondersteuning en belangenbehartiging in Nuenen.</p></section>
+  <section class="hero" aria-labelledby="welcome"><div class="eyebrow">Welkom</div><p class="intro">Ontdek activiteiten en informatie over ondersteuning en belangenbehartiging in Nuenen.</p><img class="christmas-card" src="assets/foto bestuur in kerstboom.webp" alt="Het bestuur van Senergiek bij de kerstboom" hidden><h1 id="welcome">Waar bent u naar op zoek?</h1></section>
   <section class="choices" aria-label="Hoofdonderdelen">
     <article class="choice"><img class="card-image" src="assets/activiteiten-hoofdknop.png" alt="Illustratie voor de activiteiten van Senergiek"><div class="choice-body"><h2>Activiteiten</h2><p>Bekijk de 39 activiteiten in vijf categorieën en vind iets dat bij u past.</p><a class="button" href="activiteiten.html">Bekijk activiteiten</a></div></article>
     <article class="choice"><img class="card-image" src="assets/belangenbehartiging.png" alt="Mensen komen samen"><div class="choice-body"><h2>Belangenbehartiging</h2><p>Bekijk informatie over advies, ondersteuning, praktische hulp en wegwijzers.</p><a class="button" href="belangenbehartiging.html">Bekijk ondersteuning</a></div></article>
@@ -30,5 +31,25 @@
   <div class="website-link"><a class="button" href="https://www.senergiek-nuenen.nl/knoppen-hoofd-menu/knop-3-agenda" target="_blank" rel="noopener noreferrer" data-internet-required="agenda">Agenda</a><a class="button" href="https://www.senergiek-nuenen.nl/" target="_blank" rel="noopener noreferrer" data-internet-required="website">Naar website Senergiek</a></div>
 </main>
 <footer class="contact"><div class="wrap"><strong>Contact met Senergiek</strong><a href="mailto:info@senergiek-nuenen.nl">info@senergiek-nuenen.nl</a><br>Telefonisch bereikbaar op maandag en donderdag van 9.00 tot 11.00 uur: <a href="tel:+31620651994">06 20 65 19 94</a></div></footer>
+<script>
+(() => {
+  // Set to false in a future update to remove the card early.
+  const christmasCardEnabled = true;
+  const card = document.querySelector('.christmas-card');
+  const expiry = Date.parse('2027-01-07T00:00:00+01:00');
+  let timer;
+  function updateCard() {
+    clearTimeout(timer);
+    const remaining = expiry - Date.now();
+    card.hidden = !christmasCardEnabled || remaining <= 0;
+    if (christmasCardEnabled && remaining > 0) {
+      timer = setTimeout(updateCard, Math.min(remaining, 2147483647));
+    }
+  }
+  updateCard();
+  document.addEventListener('visibilitychange', updateCard);
+  window.addEventListener('pageshow', updateCard);
+})();
+</script>
 </body>
 </html>
